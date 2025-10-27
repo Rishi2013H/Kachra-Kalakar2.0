@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kachra Kalakar 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #00ff99;
+  --secondary: #00bcd4;
+  --dark-bg: #0a0f1f;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(255, 255, 255, 0.15);
+}
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+  font-family:'Poppins',sans-serif;
+  background:var(--dark-bg);
+  color:white;
+  overflow-x:hidden;
+}
+#particles-js {
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(6px);
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:100;
+}
+.logo {font-size:1.7rem;font-weight:600;}
+.logo span {color:var(--primary);}
+nav a {
+  margin-left:25px;
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:color 0.3s;
+}
+nav a:hover {color:var(--primary);}
+#hero {
+  text-align:center;
+  padding-top:150px;
+  padding-bottom:150px;
+  background:linear-gradient(135deg,rgba(0,255,153,0.2),rgba(0,188,212,0.2));
+}
+#hero h1 {font-size:3.2rem;color:white;}
+#hero span {color:var(--primary);}
+#hero p {margin-top:10px;font-size:1.2rem;color:#ccc;}
+#hero button {
+  margin-top:25px;
+  padding:12px 25px;
+  background:var(--primary);
+  border:none;
+  border-radius:25px;
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform 0.3s;
+}
+#hero button:hover {transform:scale(1.05);}
+section {padding:100px 50px;text-align:center;}
+
+/* Product Section */
+#products .product-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.product-card {
+  background:var(--card-bg);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:25px;
+  backdrop-filter:blur(6px);
+  transition:transform 0.3s,box-shadow 0.3s;
+  overflow:hidden;
+  position:relative;
+}
+.product-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 0 20px var(--primary);
+}
+.product-card h3 {color:var(--primary);margin-bottom:10px;}
+.product-card p {color:#ccc;margin-bottom:10px;}
+
+/* Big Banner */
+.big-banner {
+  background:linear-gradient(90deg,#00ff99,#00bcd4);
+  color:black;
+  font-size:1.2rem;
+  font-weight:700;
+  padding:10px 0;
+  margin-bottom:15px;
+  border-radius:10px;
+  animation:glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from {box-shadow:0 0 10px #00ff99;}
+  to {box-shadow:0 0 25px #00bcd4;}
+}
+
+/* Form */
+#pickup form {
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  text-align:left;
+}
+#pickup input,#pickup select {
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:var(--input-bg);
+  color:white;
+  font-size:1rem;
+}
+#pickup button {
+  background:linear-gradient(45deg,var(--primary),var(--secondary));
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  color:black;
+  transition:opacity 0.3s;
+}
+#pickup button:disabled {opacity:0.6;cursor:not-allowed;}
+footer {text-align:center;padding:20px;background:rgba(0,0,0,0.6);}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<header>
+  <div class="logo">Kachra <span>Kalakar</span></div>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#pickup">Donate Waste</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section id="hero">
+  <h1>Turning Waste into <span>Wonder</span></h1>
+  <p>Affordable. Sustainable. 100% Made in India 🇮🇳</p>
+  <button onclick="scrollToSection('products')">Explore Products</button>
+</section>
+
+<section id="products">
+  <h2>🌟 Big Offer on Eco-Products</h2>
+  <p>Get huge discounts on all items — eco-friendly, low-cost, and proudly Made in India! 💚</p>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section id="pickup">
+  <h2>🚛 Donate Your Waste</h2>
+  <form id="pickupForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="Full Name" required />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="Email Address" required />
+
+    <label for="address">Full Address</label>
+    <input type="text" id="address" placeholder="Full Address" required />
+
+    <label for="wasteType">Waste Type</label>
+    <select id="wasteType" required>
+      <option value="">Select Waste Type</option>
+      <option value="Organic">Organic Waste</option>
+      <option value="Plastic">Plastic</option>
+      <option value="Paper">Paper</option>
+      <option value="E-Waste">E-Waste</option>
+    </select>
+
+    <label for="pickupDate">Pickup Date</label>
+    <input type="date" id="pickupDate" required />
+
+    <button type="submit" id="submitBtn">Submit Request</button>
+  </form>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p><strong>Kachra Kalakar</strong> by <strong>Rishi Pandey</strong> & <strong>Prithvi Singh Rana</strong> brings innovation from waste.  
+  From Paper Seed Notebooks to Bio-Glow Compost, our products are budget-friendly, eco-safe, and proudly “Made in India”. 🌿</p>
+</section>
+
+<footer>
+  <p>© 2025 Kachra Kalakar | Designed with 💚 Innovation</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+particlesJS("particles-js", {
+  particles: { number: { value: 60 }, color: { value: "#00ff99" }, shape: { type: "circle" }, opacity: { value: 0.5 }, size: { value: 3 }, move: { speed: 2 } }
+});
+
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("pickupDate").setAttribute("min", today);
+
+const products = [
+  { title:"Paper-Seed Notebook", desc:"Grow plants from paper! 100% biodegradable, low-cost innovation.", price:"₹120", offer:"🔥 90% OFF – LIMITED TIME!" },
+  { title:"Bio-Glow Compost", desc:"Organic compost made from peels that glows faintly at night.", price:"₹150", offer:"🌿 70% OFF – GREEN DEAL!" },
+  { title:"Plastic Bottle Planters", desc:"Stylish planters made from reused plastic bottles.", price:"₹200", offer:"🌸 60% OFF – SAVE EARTH SALE!" },
+  { title:"Circuit Clock", desc:"Creative wall clock from e-waste circuit boards.", price:"₹350", offer:"⚡ 50% OFF – TECH RECYCLE DEAL!" },
+  { title:"Can-Craft Speaker", desc:"Aluminium cans turned into sound amplifiers.", price:"₹250", offer:"🎵 65% OFF – ECO SOUND OFFER!" }
+];
+
+const grid=document.getElementById("productGrid");
+products.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="product-card";
+  card.innerHTML=`
+    <div class="big-banner">${p.offer}</div>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <strong>Price: ${p.price}</strong>`;
+  grid.appendChild(card);
+});
+
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+
+document.getElementById("pickupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const btn=document.getElementById("submitBtn");
+  btn.disabled=true;
+  btn.innerText="Submitting...";
+  setTimeout(()=>{
+    alert("✅ Thank you! Your waste pickup request has been submitted successfully.");
+    this.reset();
+    btn.disabled=false;
+    btn.innerText="Submit Request";
+  },1200);
+});
+</script>
+</body>
+</html>
